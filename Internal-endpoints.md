@@ -24,7 +24,7 @@ Body:
 
 info: attribute and values length should be the same
 
-### /internal/update
+## /internal/update
 This POST endpoint updates a specific car attributes.
 Header:
 - ***vcc-api-key*** the api key created or the ready scenario key
@@ -35,19 +35,19 @@ Body:
 
 info: there is additional attrbute nextInvoiceStatus it force the next invoice status ("" means auto mode)
 
-### /internal/status/ws
+## /internal/status/ws
 Websocket on start sends all data about the car then sends data only of changed attributes.
 Query:
 - ***VIN*** VIN of virtual vehicle you want to monitor
 - ***key*** api key
 
-### /internal/status
+## /internal/status
 This GET endpoint  all data about the car.
 Header:
 - ***VIN*** VIN of virtual vehicle you want to monitor
 - ***key*** api key
 
-### /internal/oauth2
+## /internal/oauth2
 This GET endpoint sends all information about Oauth2 settings
 header:
 - ***vcc_api_key*** api key with enabled Oauth2
@@ -63,7 +63,7 @@ header:
 }
 ```
 
-### /internal/oauth2/deactivate
+## /internal/oauth2/deactivate
 This POST endpoint disable Oauth2 flow for provided API key
 header:
 - ***vcc_api_key*** api key with enabled Oauth2
@@ -73,7 +73,7 @@ header:
 }
 ```
 
-### /internal/oauth2/regenerate
+## /internal/oauth2/regenerate
 This POST endpoint creates new access and refresh tokens
 header:
 - ***vcc_api_key*** api key with enabled Oauth2
@@ -86,7 +86,7 @@ header:
 }
 ```
 
-### /internal/oauth2/activate
+## /internal/oauth2/activate
 This POST endpoint activate Oauth2 flow for provided API key
 header:
 - ***vcc_api_key*** api key with enabled Oauth2
@@ -105,7 +105,7 @@ body:
 }
 ```
 
-### /internal/snapshot
+## /internal/snapshot
 This POST endpoint saves or loads saved data about one API key (persistent storage about car and OAuth2 status)
 header:
 - ***vcc_api_key*** api key
@@ -118,10 +118,10 @@ legend:
 - command: load or save
 - name: It is a name
 about:
-Data is stored in snapshots.json it load at start and save at shutdown (Do Not force quit)
+Data is stored in snapshots.json it load at start and save every time one is created 
 You can save a snapshots of one api key and use it in different one
 
-### /internal/scenario
+## /internal/scenario
 This POST endpoint this scenario can be used for faster setting resetting statuses about car
 header:
 - ***vcc_api_key*** api key
@@ -137,24 +137,27 @@ about:
 Scenario is stored in scenarios.json. You can manual add or delete the scenario there.
 If scenarios.json is not valid JSON file then only default scenarios will be loaded
 
-### Errors
+## Errors
 If an error is returned and it is not caused by missing data, the response will have the following format:
 ```
 { "error": {"message": "THIS IS INTERNAL API/<Error text>","description": <error description>"}}
 ```
 
 
-## Playground sites:
+# Playground sites:
 
-### '/internal/terminal'
+## /internal/terminal
 Shows what the websocket sends.
 Query:
 - ***VIN*** VIN of virtual vehicle you want to monitor
 - ***key*** api key
 
+## /
+If public mode is active it will show a small page with GitHub and and compare app
+else it will redirect to the login page
 
-### /internal/welcome
+## /internal/welcome
 The main dashboard for the playground simulator. It allows you to:
 - Generate a new API key or log in with an existing key.
 - Select a virtual vehicle and modify its attributes or live state.
-- Easily navigate to all other internal tools and endpoints..
+- Easily navigate to all other internal tools and endpoints.
