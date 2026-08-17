@@ -1,20 +1,15 @@
 # Volvo playground docs
 Describes any unique additional API endpoints. Most of them are in `/internal/*`
 
-## Built in api keys:
-- vcc_api_key
-- all_values
-- vcc_api_key_Oauth2
 
-
-## /internal/APIKey
-This GET endpoint creates a new API key 
+## GET /internal/APIKey
+Creates a new API key 
 ```
 {"message":<api_key/str>,"description": f"THIS IS INTERNAL API/API key generated successfully"}
 ```
 
-## /internal/addCar
-This POST endpoint creates a new Car.
+## POST /internal/addCar
+Creates a new Car.
 Header:
 - ***vcc-api-key*** the api key created or the ready scenario key
 Body:
@@ -24,8 +19,8 @@ Body:
 
 info: attribute and values length should be the same
 
-## /internal/update
-This POST endpoint updates a specific car attributes.
+## POST /internal/update
+Updates a specific car attributes.
 Header:
 - ***vcc-api-key*** the api key created or the ready scenario key
 Body:
@@ -35,20 +30,20 @@ Body:
 
 info: there is additional attrbute nextInvoiceStatus it force the next invoice status ("" means auto mode)
 
-## /internal/status/ws
+## Websocket /internal/status/ws
 Websocket on start sends all data about the car then sends data only of changed attributes.
 Query:
 - ***VIN*** VIN of virtual vehicle you want to monitor
 - ***key*** api key
 
-## /internal/status
-This GET endpoint  all data about the car.
+## GET /internal/status
+Sends all data about the car.
 Header:
 - ***VIN*** VIN of virtual vehicle you want to monitor
 - ***key*** api key
 
-## /internal/oauth2
-This GET endpoint sends all information about Oauth2 settings
+## GET /internal/oauth2
+Sends all information about Oauth2 settings
 header:
 - ***vcc_api_key*** api key with enabled Oauth2
 ```
@@ -63,8 +58,8 @@ header:
 }
 ```
 
-## /internal/oauth2/deactivate
-This POST endpoint disable Oauth2 flow for provided API key
+## POST /internal/oauth2/deactivate
+Disable Oauth2 flow for provided API key
 header:
 - ***vcc_api_key*** api key with enabled Oauth2
 ```
@@ -73,8 +68,8 @@ header:
 }
 ```
 
-## /internal/oauth2/regenerate
-This POST endpoint creates new access and refresh tokens
+## POST /internal/oauth2/regenerate
+Creates new access and refresh tokens
 header:
 - ***vcc_api_key*** api key with enabled Oauth2
 ```
@@ -86,8 +81,8 @@ header:
 }
 ```
 
-## /internal/oauth2/activate
-This POST endpoint activate Oauth2 flow for provided API key
+## POST /internal/oauth2/activate
+Activate Oauth2 flow for provided API key
 header:
 - ***vcc_api_key*** api key with enabled Oauth2
 body:
@@ -105,8 +100,8 @@ body:
 }
 ```
 
-## /internal/snapshot
-This POST endpoint saves or loads saved data about one API key (persistent storage about car and OAuth2 status)
+## POST /internal/snapshot
+Saves or loads saved data about one API key (persistent storage about car and OAuth2 status)
 header:
 - ***vcc_api_key*** api key
 body:
@@ -117,12 +112,13 @@ body:
 legend:
 - command: load or save
 - name: It is a name
-about:
+About:
+
 Data is stored in snapshots.json it load at start and save every time one is created 
 You can save a snapshots of one api key and use it in different one
 
-## /internal/scenario
-This POST endpoint this scenario can be used for faster setting resetting statuses about car
+## POST /internal/scenario
+Scenario can be used for faster setting resetting statuses about car
 header:
 - ***vcc_api_key*** api key
 body:
@@ -134,6 +130,7 @@ legend:
 - scenario: name from scenario in scenario.json
 - VIN: the car VIN from the api key that you want to load the scenario
 about:
+
 Scenario is stored in scenarios.json. You can manual add or delete the scenario there.
 If scenarios.json is not valid JSON file then only default scenarios will be loaded
 
@@ -146,17 +143,17 @@ If an error is returned and it is not caused by missing data, the response will 
 
 # Playground sites:
 
-## /internal/terminal
+## PAGE /internal/terminal
 Shows what the websocket sends.
 Query:
 - ***VIN*** VIN of virtual vehicle you want to monitor
 - ***key*** api key
 
-## /
+## PAGE /
 If public mode is active it will show a small page with GitHub and and compare app
 else it will redirect to the login page
 
-## /internal/welcome
+## PAGE /internal/welcome
 The main dashboard for the playground simulator. It allows you to:
 - Generate a new API key or log in with an existing key.
 - Select a virtual vehicle and modify its attributes or live state.
