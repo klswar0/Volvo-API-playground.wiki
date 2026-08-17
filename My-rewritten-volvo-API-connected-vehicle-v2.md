@@ -1,200 +1,41 @@
-# Volvo playground docs
-You can use official docs for every endpoint that isnt /internal/* but you can use this docs to learn how volvo apis work (CONNECTED VEHICLE API other APIs are in works)
-
-
-***
-
-
-## Playground APIs
-
-#### /internal/APIKey
-This GET endpoint creates a new API key 
-
-#### /internal/addCar
-This POST endpoint creates a new Car.
-Header:
-- ***vcc-api-key*** the api key created or the ready scenario key
-Body:
-- ***VIN*** string (Use a dummy/simulated VIN for privacy)
-- ***attributes*** a list of attributes (door status, engine status...) to be change. Can be empty
-- ***values*** a list if values of changed attributes (it is not validated so your values could be not correct)
-
-info: attribute and values length should be the same
-
-#### /internal/update
-This POST endpoint updates a specific car attributes.
-Header:
-- ***vcc-api-key*** the api key created or the ready scenario key
-Body:
-- ***VIN*** string 
-- ***attributes*** a list of attributes (door status, engine status...) to be change. 
-- ***values*** a list if values of changed attributes (it is validated. It means that only valid values for that attributes are updated)
-
-info: there is additional attrbute nextInvoiceStatus it force the next invoice status ("" means auto mode)
-
-#### /internal/status/ws
-Websocket on start sends all data about the car then sends data only of changed attributes.
-Query:
-- ***VIN*** VIN of virtual vehicle you want to monitor
-- ***key*** api key
-
-#### /internal/status
-This GET endpoint  all data about the car.
-Header:
-- ***VIN*** VIN of virtual vehicle you want to monitor
-- ***key*** api key
-
-#### /internal/oauth2
-This GET endpoint sends all information about Oauth2 settings
-header:
-- ***vcc_api_key*** api key with enabled Oauth2
-```
-{
-  "client_secret": <str>,
-  "code": <str>,
-  "access_token": <str>,
-  "refresh_token": <str>,
-  "token_type": <str>,
-  "expires_in": 3599, # doesn't change and doesnt work
-  "redirect_uri": <str> # if nothing then all redirects are alowed. This examptions is made for testing and doesnt exist in volvo api
-}
-```
-
-#### /internal/oauth2/deactivate
-This POST endpoint disable Oauth2 flow for provided API key
-header:
-- ***vcc_api_key*** api key with enabled Oauth2
-```
-{
-  "message": "OAuth2 deactivated successfully"
-}
-```
-
-#### /internal/oauth2/regenerate
-This POST endpoint creates new access and refresh tokens
-header:
-- ***vcc_api_key*** api key with enabled Oauth2
-```
-{
-  "access_token": <str>,
-  "refresh_token": <str>,
-  "token_type": "Bearer", #static
-  "expires_in": 3599 #static
-}
-```
-
-#### /internal/oauth2/activate
-This POST endpoint activate Oauth2 flow for provided API key
-header:
-- ***vcc_api_key*** api key with enabled Oauth2
-body:
-```
-{
-  "client_secret": <str>,
-  "PKCE": <bool>,
-  "redirect_uri": <str/optional>
-}
-```
-
-```
-{
-    "message": "OAuth2 activated successfully"
-}
-```
-
-#### /internal/snapshot
-This POST endpoint saves or loads saved data about one API key (persistent storage about car and OAuth2 status)
-header:
-- ***vcc_api_key*** api key
-body:
-{
-  "command": <str>,
-  "name": <str>
-}
-legend:
-- command: load or save
-- name: It is a name
-about:
-Data is stored in snapshots.json it load at start and save at shutdown (Do Not force quit)
-You can save a snapshots of one api key and use it in different one
-
-#### /internal/scenario
-This POST endpoint this scenario can be used for faster setting resetting statuses about car
-header:
-- ***vcc_api_key*** api key
-body:
-{
-  "VIN": <str>,
-  "scenario": <str>
-}
-legend:
-- scenario: name from scenario in scenario.json
-- VIN: the car VIN from the api key that you want to load the scenario
-about:
-Scenario is stored in scenarios.json. You can manual add or delete the scenario there.
-If scenarios.json is not valid JSON file then only default scenarios will be loaded
-
-### Errors
-If an error is returned and it is not caused by missing data, the response will have the following format:
-```
-{ "error": {"message": "THIS IS INTERNAL API/<Error text>","description": <error description>"}}
-```
-
-
-### Playground sites:
-
-#### '/internal/terminal'
-Shows what the websocket sends.
-Query:
-- ***VIN*** VIN of virtual vehicle you want to monitor
-- ***key*** api key
-
-
-#### /internal/welcome
-The main dashboard for the playground simulator. It allows you to:
-- Generate a new API key or log in with an existing key.
-- Select a virtual vehicle and modify its attributes or live state.
-- Easily navigate to all other internal tools and endpoints..
-
-
-
-***
-
-
-
-## official endpoints:
+# official endpoints:
 
 Errors caught in official docs and specification.
 docs are outdated (more than one diffrences between specification)
 specification dont says responses are in {data: <what specification says>} 
 
-### Error responses
-Error responses could not be the same as in official API. Could be more informative or less informative. This project is WORK IN PROGRESS in the future it could change.
-### Reused terms
-#### Timestamp
+## Error responses
+Error responses could not be the same as in official API. Could be more informative or less informative.
+_In future there are plans of two modes real and informative mode._
+
+## Reused terms
+### Timestamp
 Timestamp in ISO-8601 format ~~when the value has been last retrieved from the vehicle~~ in this plaground the current time or if car is unavailble then the time when car is set to that.
 
-#### invoke Status
+### invoke Status
 Possible values:
 RUNNING, WAITING, COMPLETED, REJECTED, UNKNOWN, TIMEOUT, CONNECTION_FAILURE, VEHICLE_IN_SLEEP, DELIVERED, CAR_ERROR, NOT_ALLOWED_PRIVACY_ENABLED, NOT_ALLOWED_WRONG_USAGE_MODE.
 
 Exception: RUNNING for sure can only go to engine and climate endpoints
 
-#### auth header
+### auth header
+- ***authorization*** access token generated thru Oauth. Not checked in this playground if disabled Oauth2
+- ***vcc-api-key*** your api key (dont use your official api key in this playground for safety)
+
 if POST
 - ***Content-Type*** always application/json
 if GET
 - ***Accept*** always application/json or \*/\* (likely optional)
-- ***authorization*** access token generated thru Oauth. Not checked in this playground if disabled Oauth2
-- ***vcc-api-key*** your api key (dont use your official api key in this playground for safety)
 
-### Tracking:
+
+## Tracking:
 Volvo uses 2 tracking headers:
 - ***vcc-api-operationId*** - UUID
 - ***traceparent*** - W3C traceparent (Playground only sends it back) 
 
+***
 
-### List vehicles
+## List vehicles
 GET
 /vehicles
 This endpoints sends all cars VINs.
@@ -212,7 +53,7 @@ It only needs ***auth header***
 }
 ```
 
-### Get vehicle information
+## Get vehicle information
 GET
 /vehicles/{VIN}
 This endpoints send information about the car.
@@ -243,7 +84,7 @@ legend:
 
 info: mostly static in playground but in future you will be able to change the static data
 
-### engine status
+## engine status
 GET
 /vehicles/{VIN}/engine-status
 Vehicle's latest engine status value.
@@ -262,7 +103,7 @@ It needs ***auth header*** and VIN (PATH)
 legend:
 - value: RUNNING or STOPPED
 
-### engine start
+## engine start
 POST
 /vehicles/{VIN}/commands/engine-start
 Starts the engine.
@@ -274,14 +115,14 @@ Body: {runtimeMinutes: <int>} (range from 1-15)
   "data": {
     "vin": <str>,
     "invokeStatus": <str>,
-    "message": "" # realy dont know what to put here
+    "message": "" # if you know what volvo gives here make an issue
   }
 }
 ```
 legend:
 - invokeStatus read reused terms
 
-### engine stop
+## engine stop
 POST
 /vehicles/{VIN}/commands/engine-stop
 Stops the engine.
@@ -291,7 +132,7 @@ It needs ***auth header*** and VIN (PATH)
   "data": {
     "vin": <str>,
     "invokeStatus": <str>,
-    "message": "" # realy dont know what to put here
+    "message": "" # if you know what volvo gives here make an issue
   }
 }
 ```
@@ -308,7 +149,7 @@ It needs ***auth header*** and VIN (PATH)
   "data": {
     "vin": <str>,
     "invokeStatus": <str>,
-    "message": "" # realy dont know what to put here
+    "message": "" # if you know what volvo gives here make an issue
   }
 }
 ```
@@ -324,7 +165,7 @@ It needs ***auth header*** and VIN (PATH)
   "data": {
     "vin": <str>,
     "invokeStatus": <str>,
-    "message": "" # realy dont know what to put here
+    "message": "" # if you know what volvo gives here make an issue
   }
 }
 ```
@@ -408,9 +249,6 @@ legend:
 
 
 
-
-
-
 ## locking the car
 POST
 /vehicles/{VIN}/commands/lock
@@ -430,12 +268,18 @@ It needs ***auth header*** and VIN (PATH)
 
 ## locking the car (reduced)
 POST
-**DISABLED** Manual support can be enabled (work like lock) 
+**DISABLED** Manual support can be enabled (works like lock) 
 /vehicles/{VIN}/commands/lock-reduced-guard
 Locks the car.
 It needs ***auth header*** and VIN (PATH)
 ```
-PLACEHOLDER
+{
+  "data": {
+    "vin": <str>,
+    "invokeStatus": <str>,
+    "message": <str> 
+  }
+}
 ```
 
 ## Unlocking the car
