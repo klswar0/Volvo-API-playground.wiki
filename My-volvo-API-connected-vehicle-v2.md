@@ -36,9 +36,9 @@ Volvo uses 2 tracking headers:
 ***
 
 ## List vehicles
-GET
-/vehicles
-This endpoints sends all cars VINs.
+### GET: /vehicles
+> This endpoints sends all cars VINs.
+
 It only needs ***auth header***
 ```
 {
@@ -54,9 +54,9 @@ It only needs ***auth header***
 ```
 
 ## Get vehicle information
-GET
-/vehicles/{VIN}
-This endpoints send information about the car.
+### GET: /vehicles/{VIN}
+> This endpoints send information about the car.
+
 It needs ***auth header*** and VIN
 ```
 {
@@ -85,9 +85,9 @@ legend:
 info: mostly static in playground but in future you will be able to change the static data
 
 ## engine status
-GET
-/vehicles/{VIN}/engine-status
-Vehicle's latest engine status value.
+### GET: /vehicles/{VIN}/engine-status
+> Vehicle's latest engine status value.
+
 It needs ***auth header*** and VIN (PATH)
 
 ```
@@ -104,11 +104,12 @@ legend:
 - value: RUNNING or STOPPED
 
 ## engine start
-POST
-/vehicles/{VIN}/commands/engine-start
-Starts the engine.
+### POST: /vehicles/{VIN}/commands/engine-start
+> Starts the engine.
+
 It needs ***auth header*** and VIN (PATH)
-Body: {runtimeMinutes: <int>} (range from 1-15)
+
+Body: {runtimeMinutes: \<int\>} (range from 1-15)
 
 ```
 {
@@ -123,9 +124,9 @@ legend:
 - invokeStatus read reused terms
 
 ## engine stop
-POST
-/vehicles/{VIN}/commands/engine-stop
-Stops the engine.
+### POST: /vehicles/{VIN}/commands/engine-stop
+> Stops the engine.
+
 It needs ***auth header*** and VIN (PATH)
 ```
 {
@@ -140,9 +141,9 @@ It needs ***auth header*** and VIN (PATH)
 
 
 ## Climate start
-POST
-/vehicles/{VIN}/commands/climatization-start
-Starts the climate.
+### POST: /vehicles/{VIN}/commands/climatization-start
+> Starts the climate.
+
 It needs ***auth header*** and VIN (PATH)
 ```
 {
@@ -156,9 +157,9 @@ It needs ***auth header*** and VIN (PATH)
 
 
 ## Climate stop
-POST
-/vehicles/{VIN}/commands/climatization-stop
-Stops the climate.
+### POST: /vehicles/{VIN}/commands/climatization-stop
+> Stops the climate.
+
 It needs ***auth header*** and VIN (PATH)
 ```
 {
@@ -171,9 +172,9 @@ It needs ***auth header*** and VIN (PATH)
 ```
 
 ## Windows Status
-GET
-/vehicles/{VIN}/windows
-Status of the windows.
+### GET: /vehicles/{VIN}/windows
+> Status of the windows.
+
 It needs ***auth header*** and VIN (PATH)
 ```
 {
@@ -201,9 +202,9 @@ legend:
 - value: CLOSED, AJAR, OPEN, UNSPECIFIED
 
 ## Doors Status
-GET
-/vehicles/{VIN}/doors
-Status of the doors and locks.
+### GET: /vehicles/{VIN}/doors
+> Status of the doors and locks.
+
 It needs ***auth header*** and VIN (PATH)
 ```
 {
@@ -250,9 +251,9 @@ legend:
 
 
 ## locking the car
-POST
-/vehicles/{VIN}/commands/lock
-Locks the car.
+### POST: /vehicles/{VIN}/commands/lock
+> Locks the car.
+
 It needs ***auth header*** and VIN (PATH)
 ```
 {
@@ -267,10 +268,10 @@ It needs ***auth header*** and VIN (PATH)
 
 
 ## locking the car (reduced)
-POST
+### POST: /vehicles/{VIN}/commands/lock-reduced-guard
+>Locks the car.
+
 **DISABLED** Manual support can be enabled (works like lock) 
-/vehicles/{VIN}/commands/lock-reduced-guard
-Locks the car.
 It needs ***auth header*** and VIN (PATH)
 ```
 {
@@ -283,9 +284,9 @@ It needs ***auth header*** and VIN (PATH)
 ```
 
 ## Unlocking the car
-POST
-/vehicles/{VIN}/commands/unlock
-Unlocks the car.
+### POST: /vehicles/{VIN}/commands/unlock
+> Unlocks the car.
+
 It needs ***auth header*** and VIN (PATH)
 ```
 {
@@ -299,9 +300,9 @@ It needs ***auth header*** and VIN (PATH)
 ```
 
 ## flashing the lights
-POST
-/vehicles/{VIN}/commands/flash
-Flashes the lights.
+### POST: /vehicles/{VIN}/commands/flash
+> Flashes the lights.
+
 It needs ***auth header*** and VIN (PATH)
 ```
 {
@@ -314,9 +315,9 @@ It needs ***auth header*** and VIN (PATH)
 ```
 
 ## horn
-POST
-/vehicles/{VIN}/commands/honk
-Sounds the horn.
+### POST: /vehicles/{VIN}/commands/honk
+> Sounds the horn.
+
 It needs ***auth header*** and VIN (PATH)
 ```
 {
@@ -329,9 +330,9 @@ It needs ***auth header*** and VIN (PATH)
 ```
 
 ## horn and flash lights
-POST
-/vehicles/{VIN}/commands/honk-and-flash
-Sounds the horn and flashes the lights.
+### POST: /vehicles/{VIN}/commands/honk-and-flash
+> Sounds the horn and flashes the lights.
+
 It needs ***auth header*** and VIN (PATH)
 ```
 {
@@ -345,9 +346,9 @@ It needs ***auth header*** and VIN (PATH)
 
 ## statistics
 **STATIC**
-GET
-/vehicles/{VIN}/statistics
-Statistics of the car.
+### GET: /vehicles/{VIN}/statistics
+> Statistics of the car.
+
 It needs ***auth header*** and VIN (PATH)
 ```{
   "data": {
@@ -411,9 +412,9 @@ It needs ***auth header*** and VIN (PATH)
 ```
 
 ## tyres
-GET
-/vehicles/{VIN}/tyres
-Status of tyres.
+### GET: /vehicles/{VIN}/tyres
+> Status of tyres.
+
 It needs ***auth header*** and VIN (PATH)
 ```
 {
@@ -441,9 +442,9 @@ legend:
 - value: UNSPECIFIED, NO_WARNING, VERY_LOW_PRESSURE, LOW_PRESSURE, HIGH_PRESSURE.
 
 ## fuel
-GET
-/vehicles/{VIN}/fuel
-Status of fuel.
+### GET: /vehicles/{VIN}/fuel
+> Status of fuel.
+
 It needs ***auth header*** and VIN (PATH)
 ```
 {
@@ -466,9 +467,9 @@ INFO: if car is electric then the fuel Amount isnt sent and if the car is petrol
 
 
 ## odometer
-GET
-/vehicles/{VIN}/odometer
-Status of odometer.
+### GET: /vehicles/{VIN}/odometer
+> Status of odometer.
+
 It needs ***auth header*** and VIN (PATH)
 ```
 {
@@ -483,9 +484,9 @@ It needs ***auth header*** and VIN (PATH)
 ```
 
 ## engine
-GET
-/vehicles/{VIN}/engine
-diagnostics of engine.
+### GET: /vehicles/{VIN}/engine
+> diagnostics of engine.
+
 It needs ***auth header*** and VIN (PATH)
 ```
 {
@@ -504,16 +505,16 @@ It needs ***auth header*** and VIN (PATH)
 values: UNSPECIFIED, NO_WARNING, TOO_LOW
 
 ## diagnostics
-GET
-/vehicles/{VIN}/diagnostics
-diagnostics of the car.
+### GET: /vehicles/{VIN}/diagnostics
+> diagnostics of the car.
+
 It needs ***auth header*** and VIN (PATH) 
 **checks needed**
 
 ## brakes
-GET
-/vehicles/{VIN}/brakes
-diagnostics of brake fluid.
+### GET: /vehicles/{VIN}/brakes
+> diagnostics of brake fluid.
+
 It needs ***auth header*** and VIN (PATH)
 ```
 {
@@ -529,19 +530,21 @@ legend:
 values: UNSPECIFIED, NO_WARNING, TOO_LOW
 
 ## warnings
-GET
-/vehicles/{VIN}/warnings
-Shows a lot of warnings for the lights
+### GET: /vehicles/{VIN}/warnings
+> Shows a lot of warnings for the lights
+
 It needs ***auth header*** and VIN (PATH)
+
 **classic cars different from new cars. Need to check with volvo specification**
 Some data will different from car to car.
 
 ## commands
-GET
-/vehicles/{VIN}/commands
-List of commands available for the car.
+### GET: /vehicles/{VIN}/commands
+> List of commands available for the car.
+
 It needs ***auth header*** and VIN (PATH)
-INFO: It is made tool like official
+INFO: It is made to look like official
+but its not /v2/.. for now 
 ```
 {
   "data": [
@@ -589,9 +592,9 @@ legend:
 - addtional command exists REDUCED_GUARD_LOCK it is not default added (it would be like lock/only on AAOS cars)
 
 ## command accessability
-GET
-/vehicles/{VIN}/command-accessibility
-Returns if the car is able to execute commands.
+### GET: /vehicles/{VIN}/command-accessibility
+> Returns if the car is able to execute commands.
+
 It needs ***auth header*** and VIN (PATH)
 ```
 {
