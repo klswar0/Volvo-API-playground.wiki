@@ -1,0 +1,17 @@
+# config.ini options
+example file:
+```
+[DEFAULT]
+Validation=True
+Websocket=True
+statusNotification=ALL
+fastAPIdocs=True
+[SITE]
+Public=True
+Dashboard=True
+[ERROR_LOGGING]
+STATUS=True
+Write=True
+```
+
+## Validation:
