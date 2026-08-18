@@ -40,7 +40,7 @@ Volvo uses 2 tracking headers:
 > This endpoints sends all cars VINs.
 
 It only needs ***auth header***
-```
+```json
 {
   "data": [
     {
@@ -58,7 +58,7 @@ It only needs ***auth header***
 > This endpoints send information about the car.
 
 It needs ***auth header*** and VIN
-```
+```json
 {
   "data": {
     "vin": <str>,
@@ -90,7 +90,7 @@ info: mostly static in playground but in future you will be able to change the s
 
 It needs ***auth header*** and VIN (PATH)
 
-```
+```json
 {
   "data": {
     "engineStatus": {
@@ -111,7 +111,7 @@ It needs ***auth header*** and VIN (PATH)
 
 Body: {runtimeMinutes: \<int\>} (range from 1-15)
 
-```
+```json
 {
   "data": {
     "vin": <str>,
@@ -128,7 +128,7 @@ legend:
 > Stops the engine.
 
 It needs ***auth header*** and VIN (PATH)
-```
+```json
 {
   "data": {
     "vin": <str>,
@@ -145,7 +145,7 @@ It needs ***auth header*** and VIN (PATH)
 > Starts the climate.
 
 It needs ***auth header*** and VIN (PATH)
-```
+```json
 {
   "data": {
     "vin": <str>,
@@ -161,7 +161,7 @@ It needs ***auth header*** and VIN (PATH)
 > Stops the climate.
 
 It needs ***auth header*** and VIN (PATH)
-```
+```json
 {
   "data": {
     "vin": <str>,
@@ -176,7 +176,7 @@ It needs ***auth header*** and VIN (PATH)
 > Status of the windows.
 
 It needs ***auth header*** and VIN (PATH)
-```
+```json
 {
   "data": {
     "frontLeftWindow": {
@@ -206,7 +206,7 @@ legend:
 > Status of the doors and locks.
 
 It needs ***auth header*** and VIN (PATH)
-```
+```json
 {
   "data": {
     "centralLock": {
@@ -255,7 +255,7 @@ legend:
 > Locks the car.
 
 It needs ***auth header*** and VIN (PATH)
-```
+```json
 {
   "data": {
     "vin": <str>,
@@ -273,7 +273,7 @@ It needs ***auth header*** and VIN (PATH)
 
 **DISABLED** Manual support can be enabled (works like lock) 
 It needs ***auth header*** and VIN (PATH)
-```
+```json
 {
   "data": {
     "vin": <str>,
@@ -288,7 +288,7 @@ It needs ***auth header*** and VIN (PATH)
 > Unlocks the car.
 
 It needs ***auth header*** and VIN (PATH)
-```
+```json
 {
   "vin": <str>,
   "invokeStatus": <str>,
@@ -304,7 +304,7 @@ It needs ***auth header*** and VIN (PATH)
 > Flashes the lights.
 
 It needs ***auth header*** and VIN (PATH)
-```
+```json
 {
   "data": {
     "vin": <str>,
@@ -319,7 +319,7 @@ It needs ***auth header*** and VIN (PATH)
 > Sounds the horn.
 
 It needs ***auth header*** and VIN (PATH)
-```
+```json
 {
   "data": {
     "vin": <str>,
@@ -334,7 +334,7 @@ It needs ***auth header*** and VIN (PATH)
 > Sounds the horn and flashes the lights.
 
 It needs ***auth header*** and VIN (PATH)
-```
+```json
 {
   "data": {
     "vin": <str>,
@@ -350,7 +350,8 @@ It needs ***auth header*** and VIN (PATH)
 > Statistics of the car.
 
 It needs ***auth header*** and VIN (PATH)
-```{
+```json
+{
   "data": {
     "averageFuelConsumption": {
       "value": 7.2374,
@@ -416,7 +417,7 @@ It needs ***auth header*** and VIN (PATH)
 > Status of tyres.
 
 It needs ***auth header*** and VIN (PATH)
-```
+```json
 {
   "data": {
     "frontLeft": {
@@ -446,7 +447,7 @@ legend:
 > Status of fuel.
 
 It needs ***auth header*** and VIN (PATH)
-```
+```json
 {
   "data": {
     "fuelAmount": {
@@ -471,7 +472,7 @@ INFO: if car is electric then the fuel Amount isnt sent and if the car is petrol
 > Status of odometer.
 
 It needs ***auth header*** and VIN (PATH)
-```
+```json
 {
   "data": {
     "odometer": {
@@ -488,7 +489,7 @@ It needs ***auth header*** and VIN (PATH)
 > diagnostics of engine.
 
 It needs ***auth header*** and VIN (PATH)
-```
+```json
 {
   "data": {
     "engineCoolantLevelWarning": {
@@ -516,7 +517,7 @@ It needs ***auth header*** and VIN (PATH)
 > diagnostics of brake fluid.
 
 It needs ***auth header*** and VIN (PATH)
-```
+```json
 {
   "data": {
     "brakeFluidLevelWarning": {
@@ -544,8 +545,8 @@ Some data will different from car to car.
 
 It needs ***auth header*** and VIN (PATH)
 INFO: It is made to look like official
-but its not /v2/.. for now 
-```
+but the playground url is not /v2/.. for now 
+```json
 {
   "data": [
     {
@@ -596,7 +597,7 @@ legend:
 > Returns if the car is able to execute commands.
 
 It needs ***auth header*** and VIN (PATH)
-```
+```json
 {
   "data": {
     "availabilityStatus": {
