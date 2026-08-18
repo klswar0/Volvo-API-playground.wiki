@@ -6,3 +6,9 @@
 [Setup](https://github.com/klswar0/Volvo-API-playground/wiki/Setup)
 
 [Config](https://github.com/klswar0/Volvo-API-playground/wiki/Config)
+
+## Features
+
+[Error logger]()
+[Snapshots]()
+[Scenarios]()
