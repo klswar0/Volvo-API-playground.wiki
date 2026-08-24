@@ -1,5 +1,6 @@
 # Error logger
-You don't need to use a proxy to catch errors or print it/ handle it from the start to know the error message
+You don't need to use a proxy to catch errors or print it/ handle it from the start to know the error message.
+
 It logs only errors that aren't good responses from the car (like no connection is a normal response)
 
 ## Terminal
