@@ -68,4 +68,15 @@ Exception: 1 validation error:
 
 ``` 
 
+## Config
+You can set in config file:
+- disable file logging - Write
+- disable logger completely - STATUS
+
+```ini
+[ERROR_LOGGING]
+STATUS=True
+Write=True
+```
+
 
