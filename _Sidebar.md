@@ -9,6 +9,6 @@
 
 ## Features
 
-[Error logger]()
+[Error logger](https://github.com/klswar0/Volvo-API-playground/wiki/Error-logger)
 [Snapshots]()
 [Scenarios]()
