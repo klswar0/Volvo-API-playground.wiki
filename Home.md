@@ -5,13 +5,26 @@ TODO: rename pages
 Goal of this project is to make development of apps using Volvo API by creating an easier development environment.
 Remove limitation made by the official sandbox like static data and no real POST endpoint.
 
-## Disclaimer
-It's not ready to go library. Its an app helping you create your own library or implement only some endpoint to your app
+## Reason
+Why this project was created in the first place?
+
+I wanted to create a tool that gives me a full recreation so I can in the future create my alternative volvo mobile app and other app using the API.
+
+Is it over engineered dev tool?
+
+Very possible YES. But if it wasn't where would be the fun?
 
 ## What to do now?
 - see [compare app](https://compareplay.kls.hackclub.app) to see the difference in action
 - Use the [public instance](https://playground.kls.hackclub.app)
-- Setup it yourself [page]()
+- Setup it yourself [page](https://github.com/klswar0/Volvo-API-playground/wiki/setup)
+
+## Limitations:
+- One API key per user. This means one refresh token, one access token, and so on. Because of this, the project cannot accurately reproduce real-world scenarios involving multiple users.(Could be comming in future but it would require using real database)
+- No expiration of access token (Usefull?)
+- Only one api and Oauth endpoints. More coming in future
+- No scope checks (WIP see scope branch)
+- OAuth2 could not be like the official one
 
 
 
