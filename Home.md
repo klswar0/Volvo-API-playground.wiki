@@ -1,4 +1,4 @@
-<img width="100" height="80" alt="Baner" src="https://github.com/user-attachments/assets/7c969b97-1d3d-44d4-bbfc-e9ed0f839e09" />
+<img width="200" height="350" alt="Baner" src="https://github.com/user-attachments/assets/7c969b97-1d3d-44d4-bbfc-e9ed0f839e09" />
 
 
 # Welcome to Volvo API playground
