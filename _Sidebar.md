@@ -1,4 +1,5 @@
-# [HOME](https://github.com/klswar0/Volvo-API-playground/wiki)
+# [Home](https://github.com/klswar0/Volvo-API-playground/wiki)
+[Good to know](https://github.com/klswar0/Volvo-API-playground/wiki/Good-to-know)
 
 # Quick links
 [Volvo API](https://github.com/klswar0/Volvo-API-playground/wiki/index)
