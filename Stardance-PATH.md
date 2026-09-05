@@ -34,7 +34,13 @@ TODO:add some photos
  - Now you can go to [compare app](https://compareplay.kls.hackclub.app)
 
 2. look thru the dashboard
+ - you can click go to it manually or use the button in compare app
+
+(one of the api keys: vcc_api_key)
+
 3. See the modified example app WIP
+ - you need a npm 
+ - focus on example app and not OAuth2 example
 
 You can go to the MEDIUM path 
 
@@ -43,8 +49,10 @@ TODO: add a video
 
 
 1. look thru the dashboard file
+ - self explanatory ( example api key: vcc_api_key)
 2. read thru the wiki
 3. create a terminal app that uses Volvo API using docs and test it using my app
+
 
 # HARD
 Like I said go and use it!
