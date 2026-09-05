@@ -17,6 +17,15 @@ If you have any question make a comment on stardance on contact me on slack
 TODO:add some photos
 
 1. Use the compare app
+ - to use it you need to create account in Volvo developer portal
+ <img width="593" height="640" alt="Screenshot 2026-09-05 at 11 03 18" src="https://github.com/user-attachments/assets/f544856c-d464-4f69-9188-9ec77e288012" />
+ - you need the create API application ( don't publish it)
+<img width="1498" height="970" alt="Screenshot 2026-09-05 at 11 03 58" src="https://github.com/user-attachments/assets/e1ed99bb-dd12-4538-ae67-117463184647" />
+ - when you created registered your app you need to copy somewhere your API key
+ - now you need to generate your access token SAVE IT
+<img width="1512" height="928" alt="Screenshot 2026-09-05 at 11 07 25" src="https://github.com/user-attachments/assets/8c3c4fd4-42a3-494c-931f-ff4e0d9128d0" />
+ - Now you can go to [compare app](https://compareplay.kls.hackclub.app)
+
 2. look thru the dashboard
 3. See the modified example app WIP
 
@@ -24,6 +33,8 @@ You can go to the MEDIUM path
 
 # MEDIUM
 TODO: add a video
+
+
 1. look thru the dashboard file
 2. read thru the wiki
 3. create a terminal app that uses Volvo API using docs and test it using my app
