@@ -52,6 +52,11 @@ TODO: add a video
  - self explanatory ( example api key: vcc_api_key)
 2. read thru the wiki
 3. create a terminal app that uses Volvo API using docs and test it using my app
+ - Here you have an example from me (it's not the prettiest but works. I think)
+I wrote it fast and I think without going with any shortcuts or anything it isn't easy to understand 
+
+<img width="1327" height="1267" alt="Screenshot 2026-09-05 at 23 03 49" src="https://github.com/user-attachments/assets/a8b88c2c-8a48-45ba-95fd-8c4f7baf26b3" />
+
 
 
 # HARD
