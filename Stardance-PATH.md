@@ -64,3 +64,7 @@ Like I said go and use it!
 
 
 MAY the stardance FORCE be with YOU
+
+> [!NOTE]
+> a additional server if main is down
+> [URL](http://frog01.mikr.us:21185)
