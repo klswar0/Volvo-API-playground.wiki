@@ -19,6 +19,26 @@ I wanted to create a tool that gives me a full recreation so I can in the future
 
 Very possible YES. But if it wasn't where would be the fun?
 
+***
+
+* How to change port.
+
+Use the unicorn flags `uvicorn main:app --host 0.0.0.0 --port 8080`
+
+***
+
+* where the logs are?
+
+They are located in the root folder `error_log.txt` (only available on local instances)
+
+***
+
+* The OAUTH2 flow doesn't work/seem right
+
+they OAuth2 has some problems (like the official has openICD) but it should work.
+
+
+
 ## What to do now?
 - see [compare app](https://compareplay.kls.hackclub.app) to see the difference in action
 - Use the [public instance](https://playground.kls.hackclub.app)
