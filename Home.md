@@ -8,12 +8,14 @@ TODO: rename pages
 Goal of this project is to make development of apps using Volvo API by creating an easier development environment.
 Remove limitation made by the official sandbox like static data and no real POST endpoint.
 
-## Reason
-Why this project was created in the first place?
+##  FAQ
+* Why this project was created in the first place?
 
 I wanted to create a tool that gives me a full recreation so I can in the future create my alternative volvo mobile app and other app using the API.
 
-Is it over engineered dev tool?
+***
+
+* Is it over engineered dev tool?
 
 Very possible YES. But if it wasn't where would be the fun?
 
