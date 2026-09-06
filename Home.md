@@ -51,6 +51,10 @@ they OAuth2 has some problems (like the official has openICD) but it should work
 - No scope checks (WIP see scope branch)
 - OAuth2 could not be like the official one
 
+## AI usage:
+AI was used as helper for searching bug and debugging more complex problems.
+Auto completion features is used in this project.
+Any not human written (and not auto completed) code is marked with a comment.
 
 # Roadmap:
 [ROADMAP](https://github.com/klswar0/Volvo-API-playground/wiki/Roadmap)
