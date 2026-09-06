@@ -1,5 +1,4 @@
 # Stardance tutorial
-WIP I m still adding info here
 
 Hi if you reading this it mostly likely you come from stardance page.
 
@@ -18,7 +17,7 @@ If you have any question make a comment on stardance on contact me on slack
 
 1. Use the compare app
  - to use it you need to create account in Volvo developer portal
-
+ - this App will show the difference in responses between demo car and this 
  <img width="250" height="320" alt="Screenshot 2026-09-05 at 11 03 18" src="https://github.com/user-attachments/assets/f544856c-d464-4f69-9188-9ec77e288012" />
 
  - you need the create API application ( don't publish it)
@@ -39,6 +38,7 @@ If you have any question make a comment on stardance on contact me on slack
 (one of the api keys: vcc_api_key)
 
 3. See the modified example app WIP
+TODO add link
  - you need a npm 
  - focus on example app and not OAuth2 example
 
@@ -51,7 +51,7 @@ You can go to the MEDIUM path
 2. read thru the wiki
 3. create a terminal app that uses Volvo API using docs and test it using my app
  - Here you have an example from me (it's not the prettiest but works. I think)
-I wrote it fast and I think without going with any shortcuts or anything it isn't easy to understand 
+I wrote it fast and I think without going with any shortcuts or anything it should be easy to understand
 
 <img width="1327" height="1267" alt="Screenshot 2026-09-05 at 23 03 49" src="https://github.com/user-attachments/assets/a8b88c2c-8a48-45ba-95fd-8c4f7baf26b3" />
 
