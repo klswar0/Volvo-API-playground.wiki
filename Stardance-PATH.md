@@ -14,7 +14,7 @@ If you have any question make a comment on stardance on contact me on slack
 - [**hard**](https://github.com/klswar0/Volvo-API-playground/wiki/Stardance-PATH#hard) skip this page and go to testing!
 
 # EASY
-TODO:add some photos
+
 
 1. Use the compare app
  - to use it you need to create account in Volvo developer portal
@@ -45,8 +45,6 @@ TODO:add some photos
 You can go to the MEDIUM path 
 
 # MEDIUM
-TODO: add a video
-
 
 1. look thru the dashboard file
  - self explanatory ( example api key: vcc_api_key)
