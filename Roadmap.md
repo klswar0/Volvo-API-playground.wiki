@@ -7,3 +7,4 @@
 - persistant storage
 - Oauth2 with PKCE compare to example from volvo
 - IDEA: 2 response modes real/informative buuut I think I can put it in detail in json.
+- docker
