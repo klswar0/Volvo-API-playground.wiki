@@ -8,10 +8,10 @@ This page should make you easier how to use and test my dev tool.
 If you have any question make a comment on stardance on contact me on slack
 
 # Paths you can take:
-- **easy** if you don't feel very good at checking something like this
+- [**easy**](https://github.com/klswar0/Volvo-API-playground/wiki/Stardance-PATH#easy) if you don't feel very good at checking something like this
 (it could mean you don't test everything)
-- **medium** if you know and want to test everything with small hints from me.
-- **hard** skip this page and go to testing!
+- [**medium**](https://github.com/klswar0/Volvo-API-playground/wiki/Stardance-PATH#medium) if you know and want to test everything with small hints from me.
+- [**hard**](https://github.com/klswar0/Volvo-API-playground/wiki/Stardance-PATH#hard) skip this page and go to testing!
 
 # EASY
 TODO:add some photos
