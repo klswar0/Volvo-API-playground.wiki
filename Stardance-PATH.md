@@ -37,8 +37,8 @@ If you have any question make a comment on stardance on contact me on slack
 
 (one of the api keys: vcc_api_key)
 
-3. See the modified example app WIP
-TODO add link
+3. See the modified example app
+[modified project](https://github.com/klswar0/developer-portal-api-samples/tree/main/connected-vehicle-fetch-sample)
  - you need a npm 
  - focus on example app and not OAuth2 example
 
