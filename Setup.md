@@ -1,17 +1,16 @@
 # Installation
 
-step one:
+- step one:
   `git clone https://github.com/klswar0/Volvo-API-playground.git`
 
-step two:
-  `source .venv/bin/activate`
+- step two:
+  `uv sync`
 
-optional if app can't start:
-  `uv pip install fastapi uvicorn pydantic jinja2 python-multipart websockets`
-
-step three:
+- step three:
   `uv run main.py`
 
+- optional if app can't start:
+  `uv pip install fastapi uvicorn pydantic jinja2 python-multipart websockets`
 
 ***
 
