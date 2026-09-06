@@ -10,7 +10,7 @@ If you have any question make a comment on stardance on contact me on slack
 # Paths you can take:
 - [**easy**](https://github.com/klswar0/Volvo-API-playground/wiki/Stardance-PATH#easy) if you don't feel very good at checking something like this
 (it could mean you don't test everything)
-- [**medium**](https://github.com/klswar0/Volvo-API-playground/wiki/Stardance-PATH#medium) if you know and want to test everything with small hints from me.
+- [**medium**](https://github.com/klswar0/Volvo-API-playground/wiki/Stardance-PATH#medium)  if you know around coding 
 - [**hard**](https://github.com/klswar0/Volvo-API-playground/wiki/Stardance-PATH#hard) skip this page and go to testing!
 
 # EASY
