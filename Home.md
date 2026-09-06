@@ -1,8 +1,3 @@
-<img width="450" height="350" alt="Baner" src="https://github.com/user-attachments/assets/7c969b97-1d3d-44d4-bbfc-e9ed0f839e09" />
-
-
-# Welcome to Volvo API playground
-TODO: rename pages
 
 ## Purpose
 Goal of this project is to make development of apps using Volvo API by creating an easier development environment.
