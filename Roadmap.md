@@ -3,6 +3,7 @@
 - Location API
 - also means making the url like official
 - scope WIP (scope branch)
+- 3 part token (now it doesn't contain all the information the real one has)
 - better websocket support (errors, data changes etc) Note: new notification system needed
 - persistant storage
 - Oauth2 with PKCE compare to example from volvo
