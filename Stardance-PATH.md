@@ -53,7 +53,67 @@ You can go to the MEDIUM path
  - Here you have an example from me (it's not the prettiest but works. I think)
 I wrote it fast and I think without going with any shortcuts or anything it should be easy to understand
 
-<img width="1327" height="1267" alt="Screenshot 2026-09-05 at 23 03 49" src="https://github.com/user-attachments/assets/a8b88c2c-8a48-45ba-95fd-8c4f7baf26b3" />
+```python
+import requests
+base_url = "http://127.0.0.1:8000/connected-vehicle/v2/" #"https://playground.kls.hackclub.app/"
+API_KEY = "all_values"
+TOKEN = ""
+headers = {
+    "Authorization": f"Bearer {TOKEN}",
+    "vcc-api-key": API_KEY
+    }
+content_type = {"Content-Type":"application/json"}
+VIN=[]
+
+
+def main():
+    response = requests.get(base_url + "vehicles", headers=headers)
+    if response.status_code == 200:
+        data = response.json()
+        for vehicle in data['data']:
+            VIN.append(vehicle['vin'])
+        print("VINs retrieved successfully:")
+        print(VIN)
+    else:
+        print(f"Failed to retrieve vehicles. Status code: {response.status_code}")
+        raise Exception("Error retrieving vehicles")
+    response = requests.get(base_url + f"vehicles/{VIN[0]}/engine-status", headers=headers)
+    if response.status_code == 200:
+        engine_status = response.json()['data']['engineStatus']['value']
+        print(f"Engine status for VIN {VIN[0]}: {engine_status}")
+    else:
+        print(f"Failed to retrieve engine status. Status code: {response.status_code}")
+        raise Exception("Error retrieving engine status")
+    if engine_status == "STOPPED":
+        print(f"Do you want to start the engine for VIN {VIN[0]}? (yes/no)")
+        user_input = input()
+        if user_input == "yes":
+            response = requests.post(base_url + f"vehicles/{VIN[0]}/commands/engine-start", headers=headers|content_type,json={'runtimeMinutes': 1})
+            if response.status_code == 200:
+                print(f"Engine started for VIN {VIN[0]}")
+            else:
+                print(f"Failed to start engine. Status code: {response.status_code}")
+                raise Exception("Error starting engine")
+    elif engine_status == "RUNNING":
+        print(f"Do you want to stop the engine for VIN {VIN[0]}? (yes/no)")
+        user_input = input()
+        if user_input == "yes":
+            response = requests.post(base_url + f"vehicles/{VIN[0]}/commands/engine-stop", headers=headers|content_type)
+            if response.status_code == 200:
+                print(f"Engine stopped for VIN {VIN[0]}")
+            else:
+                print(f"Failed to stop engine. Status code: {response.status_code}")
+                raise Exception("Error stopping engine")
+    response = requests.get(base_url + f"vehicles/{VIN[0]}/engine-status", headers=headers)
+    if response.status_code == 200:
+        engine_status = response.json()['data']['engineStatus']['value']
+        print(f"Engine status for VIN {VIN[0]}: {engine_status}")
+    else:
+        print(f"Failed to retrieve engine status. Status code: {response.status_code}")
+        raise Exception("Error retrieving engine status")
+    
+main()
+```
 
 
 
