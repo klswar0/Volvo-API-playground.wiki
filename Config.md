@@ -34,6 +34,8 @@ ALWAYS_REFRESH=False
 ```
 
 ***
+# default
+If some of the options are not set in the config file, they will be set to the default values set in code.
 
 # DEFAULT
 
@@ -114,3 +116,8 @@ Toggles purging the database on startup.
 
 ## ALWAYS_REFRESH
 Toggles refreshing the database on every request.
+
+
+# environment variables
+All of these can be set as environment variables instead of in the config file.
+
