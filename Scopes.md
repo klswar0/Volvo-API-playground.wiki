@@ -10,10 +10,12 @@ Scopes list:
 "energy:capability:read", "energy:state:read"
 ```
 
+### which scope do I need ?
+You can see them in the official or mine docs beside the endpoint information 
 
-Limitations 
+## Limitations 
 - Oauth2 doesn’t check scopes 
 
-Editing scopes for an api key:
+## Editing scopes for an api key:
 - dashboard
 - api call (see internal index ADD LINK)
