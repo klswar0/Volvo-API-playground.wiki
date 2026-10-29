@@ -11,3 +11,6 @@ Note: you have to use the API endpoint to set that or create scenario with it
 
 # How to know If the car is sensus or AAOS?
 You can do a `commands` endpoint ( ADD link) and check if lock-with-reduced-guard is present (not the 1:1 value) then it is a AAOS 
+
+# Want to test and expire the OAuth2 token for your API key?
+You can use the endpoint `POST /internal/oauth2/expire` to expire the OAuth2

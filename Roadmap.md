@@ -1,12 +1,6 @@
 # Planned:
 - DOCS updated needed
-- Energy API DONE
-- Location API DONE
-- also means making the url like official DONE
 - scope WIP (scope branch) DONE
-- 3 part token (now it doesn't contain all the information the real one has) DONE
 - better websocket support (errors, data changes etc) Note: new notification system needed
-- persistant storage DONE
 - Oauth2 with PKCE compare to example from volvo
 - IDEA: 2 response modes real/informative buuut I think I can put it in detail in json.
-- docker DONE

@@ -30,6 +30,25 @@ Body:
 
 info: there is additional attrbute nextInvoiceStatus it force the next invoice status ("" means auto mode)
 
+## POST /internal/updates
+Updates multiple attributes of a specific car.
+Header:
+- ***vcc-api-key*** the api key created or the ready scenario key
+- ***VIN*** VIN of the virtual vehicle to update
+Body:
+- ***attribute*** a list of attribute names
+- ***value*** a list of values for the corresponding attributes
+
+info: the attribute and value lists should contain the same number of items.
+
+## DELETE /internal/delCar
+Deletes a virtual car.
+Header:
+- ***vcc-api-key*** the api key created or the ready scenario key
+Body:
+- ***VIN*** string
+- ***attributes*** an optional object accepted by the endpoint
+
 ## Websocket /internal/status/ws
 Websocket on start sends all data about the car then sends data only of changed attributes.
 Query:
@@ -79,6 +98,31 @@ header:
   "token_type": "Bearer", #static
   "expires_in": 3599 #static
 }
+```
+
+## POST /internal/oauth2/expire
+Expires the OAuth2 token for the provided API key. It can optionally disable the token.
+header:
+- ***vcc_api_key*** api key with enabled Oauth2
+body:
+```
+{
+  "disable": <bool/optional>
+}
+```
+
+When `disable` is `false` or omitted, the token is expired. When it is `true`, the
+token is expired and disabled.
+
+## POST /internal/scopes
+Sets or disables API scopes for the provided API key.
+header:
+- ***vcc_api_key*** api key
+body:
+```
+[
+  "<scope>"
+]
 ```
 
 ## POST /internal/oauth2/activate

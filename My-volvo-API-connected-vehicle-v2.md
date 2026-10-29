@@ -36,7 +36,7 @@ Volvo uses 2 tracking headers:
 ***
 
 ## List vehicles
-### GET: /vehicles
+### GET: /connected-vehicle/v2/vehicles
 > This endpoints sends all cars VINs.
 
 It only needs ***auth header***
@@ -54,7 +54,7 @@ It only needs ***auth header***
 ```
 
 ## Get vehicle information
-### GET: /vehicles/{VIN}
+### GET: /connected-vehicle/v2/vehicles/{VIN}
 > This endpoints send information about the car.
 
 It needs ***auth header*** and VIN
@@ -85,7 +85,7 @@ legend:
 info: mostly static in playground but in future you will be able to change the static data
 
 ## engine status
-### GET: /vehicles/{VIN}/engine-status
+### GET: /connected-vehicle/v2/vehicles/{VIN}/engine-status
 > Vehicle's latest engine status value.
 
 It needs ***auth header*** and VIN (PATH)
@@ -104,7 +104,7 @@ legend:
 - value: RUNNING or STOPPED
 
 ## engine start
-### POST: /vehicles/{VIN}/commands/engine-start
+### POST: /connected-vehicle/v2/vehicles/{VIN}/commands/engine-start
 > Starts the engine.
 
 It needs ***auth header*** and VIN (PATH)
@@ -124,7 +124,7 @@ legend:
 - invokeStatus read reused terms
 
 ## engine stop
-### POST: /vehicles/{VIN}/commands/engine-stop
+### POST: /connected-vehicle/v2/vehicles/{VIN}/commands/engine-stop
 > Stops the engine.
 
 It needs ***auth header*** and VIN (PATH)
@@ -141,8 +141,9 @@ It needs ***auth header*** and VIN (PATH)
 
 
 ## Climate start
-### POST: /vehicles/{VIN}/commands/climatization-start
+### POST: /connected-vehicle/v2/vehicles/{VIN}/commands/climatization-start
 > Starts the climate.
+scopes: openid, conve:climatization_start_stop
 
 It needs ***auth header*** and VIN (PATH)
 ```json
@@ -157,8 +158,9 @@ It needs ***auth header*** and VIN (PATH)
 
 
 ## Climate stop
-### POST: /vehicles/{VIN}/commands/climatization-stop
+### POST: /connected-vehicle/v2/vehicles/{VIN}/commands/climatization-stop
 > Stops the climate.
+scopes: openid, conve:climatization_start_stop
 
 It needs ***auth header*** and VIN (PATH)
 ```json
@@ -172,8 +174,9 @@ It needs ***auth header*** and VIN (PATH)
 ```
 
 ## Windows Status
-### GET: /vehicles/{VIN}/windows
+### GET: /connected-vehicle/v2/vehicles/{VIN}/windows
 > Status of the windows.
+scopes: openid, conve:window_status
 
 It needs ***auth header*** and VIN (PATH)
 ```json
@@ -202,8 +205,9 @@ legend:
 - value: CLOSED, AJAR, OPEN, UNSPECIFIED
 
 ## Doors Status
-### GET: /vehicles/{VIN}/doors
+### GET: /connected-vehicle/v2/vehicles/{VIN}/doors
 > Status of the doors and locks.
+scopes:openid, conve:doors_status, conve:lock_status
 
 It needs ***auth header*** and VIN (PATH)
 ```json
@@ -251,8 +255,9 @@ legend:
 
 
 ## locking the car
-### POST: /vehicles/{VIN}/commands/lock
+### POST: /connected-vehicle/v2/vehicles/{VIN}/commands/lock
 > Locks the car.
+scopes: openid, conve:lock
 
 It needs ***auth header*** and VIN (PATH)
 ```json
@@ -268,8 +273,9 @@ It needs ***auth header*** and VIN (PATH)
 
 
 ## locking the car (reduced)
-### POST: /vehicles/{VIN}/commands/lock-reduced-guard
+### POST: /connected-vehicle/v2/vehicles/{VIN}/commands/lock-reduced-guard
 >Locks the car.
+scopes: openid, conve:lock
 
 **DISABLED** Manual support can be enabled (works like lock) 
 It needs ***auth header*** and VIN (PATH)
@@ -284,9 +290,9 @@ It needs ***auth header*** and VIN (PATH)
 ```
 
 ## Unlocking the car
-### POST: /vehicles/{VIN}/commands/unlock
+### POST: /connected-vehicle/v2/vehicles/{VIN}/commands/unlock
 > Unlocks the car.
-
+scopes: openid, conve:unlock
 It needs ***auth header*** and VIN (PATH)
 ```json
 {
@@ -300,8 +306,9 @@ It needs ***auth header*** and VIN (PATH)
 ```
 
 ## flashing the lights
-### POST: /vehicles/{VIN}/commands/flash
+### POST: /connected-vehicle/v2/vehicles/{VIN}/commands/flash
 > Flashes the lights.
+scopes: openid, conve:honk_flash
 
 It needs ***auth header*** and VIN (PATH)
 ```json
@@ -315,8 +322,9 @@ It needs ***auth header*** and VIN (PATH)
 ```
 
 ## horn
-### POST: /vehicles/{VIN}/commands/honk
+### POST: /connected-vehicle/v2/vehicles/{VIN}/commands/honk
 > Sounds the horn.
+scopes: openid, conve:honk_flash
 
 It needs ***auth header*** and VIN (PATH)
 ```json
@@ -330,8 +338,9 @@ It needs ***auth header*** and VIN (PATH)
 ```
 
 ## horn and flash lights
-### POST: /vehicles/{VIN}/commands/honk-and-flash
+### POST: /connected-vehicle/v2/vehicles/{VIN}/commands/honk-and-flash
 > Sounds the horn and flashes the lights.
+scopes: openid, conve:honk_flash
 
 It needs ***auth header*** and VIN (PATH)
 ```json
@@ -346,8 +355,9 @@ It needs ***auth header*** and VIN (PATH)
 
 ## statistics
 **STATIC**
-### GET: /vehicles/{VIN}/statistics
+### GET: /connected-vehicle/v2/vehicles/{VIN}/statistics
 > Statistics of the car.
+scopes: openid, conve:trip_statistics
 
 It needs ***auth header*** and VIN (PATH)
 ```json
@@ -413,8 +423,9 @@ It needs ***auth header*** and VIN (PATH)
 ```
 
 ## tyres
-### GET: /vehicles/{VIN}/tyres
+### GET: /connected-vehicle/v2/vehicles/{VIN}/tyres
 > Status of tyres.
+scopes: openid, conve:tyre_status
 
 It needs ***auth header*** and VIN (PATH)
 ```json
@@ -443,8 +454,9 @@ legend:
 - value: UNSPECIFIED, NO_WARNING, VERY_LOW_PRESSURE, LOW_PRESSURE, HIGH_PRESSURE.
 
 ## fuel
-### GET: /vehicles/{VIN}/fuel
+### GET: /connected-vehicle/v2/vehicles/{VIN}/fuel
 > Status of fuel.
+scopes: openid, conve:fuel_status, conve:battery_charge_level
 
 It needs ***auth header*** and VIN (PATH)
 ```json
@@ -468,9 +480,9 @@ INFO: if car is electric then the fuel Amount isnt sent and if the car is petrol
 
 
 ## odometer
-### GET: /vehicles/{VIN}/odometer
+### GET: /connected-vehicle/v2/vehicles/{VIN}/odometer
 > Status of odometer.
-
+scopes: openid, conve:odometer_status
 It needs ***auth header*** and VIN (PATH)
 ```json
 {
@@ -485,7 +497,7 @@ It needs ***auth header*** and VIN (PATH)
 ```
 
 ## engine
-### GET: /vehicles/{VIN}/engine
+### GET: /connected-vehicle/v2/vehicles/{VIN}/engine
 > diagnostics of engine.
 
 It needs ***auth header*** and VIN (PATH)
@@ -506,14 +518,14 @@ It needs ***auth header*** and VIN (PATH)
 values: UNSPECIFIED, NO_WARNING, TOO_LOW
 
 ## diagnostics
-### GET: /vehicles/{VIN}/diagnostics
+### GET: /connected-vehicle/v2/vehicles/{VIN}/diagnostics
 > diagnostics of the car.
 
 It needs ***auth header*** and VIN (PATH) 
 **checks needed**
 
 ## brakes
-### GET: /vehicles/{VIN}/brakes
+### GET: /connected-vehicle/v2/vehicles/{VIN}/brakes
 > diagnostics of brake fluid.
 
 It needs ***auth header*** and VIN (PATH)
@@ -531,7 +543,7 @@ legend:
 values: UNSPECIFIED, NO_WARNING, TOO_LOW
 
 ## warnings
-### GET: /vehicles/{VIN}/warnings
+### GET: /connected-vehicle/v2/vehicles/{VIN}/warnings
 > Shows a lot of warnings for the lights
 
 It needs ***auth header*** and VIN (PATH)
@@ -540,8 +552,9 @@ It needs ***auth header*** and VIN (PATH)
 Some data will different from car to car.
 
 ## commands
-### GET: /vehicles/{VIN}/commands
+### GET: /connected-vehicle/v2/vehicles/{VIN}/commands
 > List of commands available for the car.
+scopes: openid, conve:commands
 
 It needs ***auth header*** and VIN (PATH)
 INFO: It is made to look like official
@@ -551,39 +564,39 @@ but the playground url is not /v2/.. for now
   "data": [
     {
       "command": "CLIMATIZATION_START",
-      "href": "/v2/vehicles/VIN123/commands/climatization-start"
+      "href": "/connected-vehicle/v2/vehicles/VIN123/commands/climatization-start"
     },
     {
       "command": "CLIMATIZATION_STOP",
-      "href": "/v2/vehicles/VIN123/commands/climatization-stop"
+      "href": "/connected-vehicle/v2/vehicles/VIN123/commands/climatization-stop"
     },
     {
       "command": "ENGINE_START",
-      "href": "/v2/vehicles/VIN123/commands/engine-start"
+      "href": "/connected-vehicle/v2/vehicles/VIN123/commands/engine-start"
     },
     {
       "command": "ENGINE_STOP",
-      "href": "/v2/vehicles/VIN123/commands/engine-stop"
+      "href": "/connected-vehicle/v2/vehicles/VIN123/commands/engine-stop"
     },
     {
       "command": "FLASH",
-      "href": "/v2/vehicles/VIN123/commands/flash"
+      "href": "/connected-vehicle/v2/vehicles/VIN123/commands/flash"
     },
     {
       "command": "HONK",
-      "href": "/v2/vehicles/VIN123/commands/honk"
+      "href": "/connected-vehicle/v2/vehicles/VIN123/commands/honk"
     },
     {
       "command": "HONK_AND_FLASH",
-      "href": "/v2/vehicles/VIN123/commands/honk-and-flash"
+      "href": "/connected-vehicle/v2/vehicles/VIN123/commands/honk-and-flash"
     },
     {
       "command": "LOCK",
-      "href": "/v2/vehicles/VIN123/commands/lock"
+      "href": "/connected-vehicle/v2/vehicles/VIN123/commands/lock"
     },
     {
       "command": "UNLOCK",
-      "href": "/v2/vehicles/VIN123/commands/unlock"
+      "href": "/connected-vehicle/v2/vehicles/VIN123/commands/unlock"
     }
   ]
 }
@@ -593,8 +606,9 @@ legend:
 - addtional command exists REDUCED_GUARD_LOCK it is not default added (it would be like lock/only on AAOS cars)
 
 ## command accessability
-### GET: /vehicles/{VIN}/command-accessibility
+### GET: /connected-vehicle/v2/vehicles/{VIN}/command-accessibility
 > Returns if the car is able to execute commands.
+scopes: openid, conve:command_accessibility
 
 It needs ***auth header*** and VIN (PATH)
 ```json
