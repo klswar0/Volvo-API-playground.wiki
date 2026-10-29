@@ -18,4 +18,4 @@ You can see them in the official or mine docs beside the endpoint information
 
 ## Editing scopes for an api key:
 - dashboard
-- api call (see internal index ADD LINK)
+- api call (see internal index)
