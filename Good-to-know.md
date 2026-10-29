@@ -14,3 +14,6 @@ You can do a `commands` endpoint ( ADD link) and check if lock-with-reduced-guar
 
 # Want to test and expire the OAuth2 token for your API key?
 You can use the endpoint `POST /internal/oauth2/expire` to expire the OAuth2
+
+# The dashboard isn’t readable
+Try the new dashboard there is a button for it
