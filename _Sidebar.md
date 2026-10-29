@@ -16,4 +16,4 @@
 
 [Snapshots and Scenarios](https://github.com/klswar0/Volvo-API-playground/wiki/Snapshots-and-Scenarios)
 
-[scope](https://github.com/klswar0/Volvo-API-playground/wiki/Scope)
+[scope](https://github.com/klswar0/Volvo-API-playground/wiki/Scopes)
