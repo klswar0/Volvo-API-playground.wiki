@@ -11,3 +11,9 @@ Scopes list:
 ```
 
 
+Limitations 
+- Oauth2 doesn’t check scopes 
+
+Editing scopes for an api key:
+- dashboard
+- api call (see internal index ADD LINK)
