@@ -43,9 +43,9 @@ they OAuth2 has some problems (like the official has openICD) but it should work
 
 ## Limitations:
 - One API key per user. This means one refresh token, one access token, and so on. Because of this, the project cannot accurately reproduce real-world scenarios involving multiple users.(Could be comming in future but it would require using real database)
-- No expiration of access token (Usefull?)
+- ~~No expiration of access token (Usefull?)~~ added 
 - Only one api and Oauth endpoints. More coming in future
-- No scope checks (WIP see scope branch)
+- ~~No scope checks (WIP see scope branch)~~ added to check scopes page ADD LINK
 - OAuth2 could not be like the official one
 
 ## AI usage:
